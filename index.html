@@ -3,8 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>අංගම්පොර — හෙළයේ අභිමානවත් සටන් උරුමය | Angampora: Sri Lanka's Ancient Warrior Heritage</title>
-<meta name="description" content="හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර. ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවේ ඉතිහාසය, දර්ශනය සහ උරුමය.">
+<title>මෞලි තේජා හෙළ සටන් කලායතනය | අංගම්පොර සටන් කලාව</title>
+<meta name="description" content="හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර. ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවේ ඉතිහාසය, දර්ශනය සහ උරුමය දැනගන්න.">
+<link rel="canonical" href="https://senitha-sketch.github.io/angampora/">
+<link rel="icon" type="image/jpeg" href="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg">
+<link rel="apple-touch-icon" href="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg">
+
+<!-- Open Graph (WhatsApp / Facebook link preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="මෞලි තේජා හෙළ සටන් කලායතනය">
+<meta property="og:locale" content="si_LK">
+<meta property="og:title" content="මෞලි තේජා හෙළ සටන් කලායතනය | අංගම්පොර සටන් කලාව">
+<meta property="og:description" content="හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර. ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවේ ඉතිහාසය, දර්ශනය සහ උරුමය දැනගන්න.">
+<meta property="og:url" content="https://senitha-sketch.github.io/angampora/">
+<meta property="og:image" content="https://senitha-sketch.github.io/angampora/WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="මෞලි තේජා හෙළ සටන් කලායතනයේ ලාංඡනය">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="මෞලි තේජා හෙළ සටන් කලායතනය | අංගම්පොර සටන් කලාව">
+<meta name="twitter:description" content="හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර. ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවේ ඉතිහාසය, දර්ශනය සහ උරුමය දැනගන්න.">
+<meta name="twitter:image" content="https://senitha-sketch.github.io/angampora/WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,8 +89,8 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;height:100%;gap:1rem}
   .brand{display:flex;align-items:center;gap:.7rem;min-width:0}
-  .brand svg{width:38px;height:38px;flex:none}
-  .brand b{display:block;color:var(--gold);font-weight:800;font-size:1.15rem;line-height:1.3}
+  .logo{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--stone-2)}
+  .brand b{display:block;color:var(--gold);font-weight:800;font-size:1.02rem;line-height:1.35}
   .brand small{display:block;color:var(--muted);font-size:.58rem;line-height:1.2}
   .nav-links{display:flex;gap:1.6rem;list-style:none}
   .nav-links a{font-weight:600;font-size:.95rem;position:relative;padding:.3rem 0;transition:color .3s;white-space:nowrap}
@@ -168,7 +188,7 @@
   .quote.empty blockquote{color:var(--muted);font-style:italic}
 
   /* Gallery */
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .g-item{
     position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;cursor:zoom-in;
     border:2px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.45);
@@ -182,6 +202,47 @@
     background:linear-gradient(transparent,rgba(0,0,0,.92));pointer-events:none;
   }
   .g-item figcaption small{display:block;font-size:.76rem;color:var(--gold-soft);font-weight:500}
+  /* Featured video spotlight */
+  .video-spot{
+    display:grid;grid-template-columns:1.1fr 1fr;margin-top:40px;border-radius:var(--radius);overflow:hidden;
+    border:2px solid var(--gold);box-shadow:0 0 50px rgba(153,27,27,.3);background:var(--stone-2);
+  }
+  .video-visual{
+    position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.22),transparent 55%),linear-gradient(150deg,var(--red) 0%,#3a0c0c 60%,#120606 100%);
+  }
+  .video-visual::after{content:"";position:absolute;inset:12px;border:1px solid rgba(212,175,55,.45);border-radius:8px;pointer-events:none}
+  .play-big{
+    width:92px;height:92px;border-radius:50%;background:rgba(12,12,12,.7);border:3px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.2rem;padding-left:6px;
+    transition:transform .3s,background .3s;
+  }
+  .video-visual:hover .play-big{transform:scale(1.1);background:var(--gold);color:#111}
+  .yt-frame{position:relative;aspect-ratio:16/9;background:#000;min-height:0}
+  .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-spot.yt{margin-top:0}
+  .video-info{padding:36px 34px;display:flex;flex-direction:column;justify-content:center;gap:.8rem}
+  .video-info .badge-top{align-self:flex-start;background:var(--gold-bright);color:#111;font-weight:800;padding:.2rem 1rem;border-radius:999px;font-size:.82rem}
+  .video-info h3{font-size:1.45rem;font-weight:800;color:var(--gold);line-height:1.6}
+  .video-info p{color:var(--muted);font-size:1rem}
+  .video-info .btn{align-self:flex-start;margin-top:.4rem}
+
+  /* Social banner */
+  .social-banner{
+    margin-top:40px;padding:34px 30px;border-radius:var(--radius);text-align:center;
+    border:1px solid rgba(212,175,55,.4);background:linear-gradient(135deg,rgba(153,27,27,.45),rgba(20,6,6,.9));
+  }
+  .social-banner h3{font-size:1.4rem;font-weight:800;color:var(--gold);margin-bottom:.2rem}
+  .social-banner .en{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.4rem}
+  .social-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-yt{background:#dc2626;border-color:#dc2626;color:#fff}
+  .btn-yt:hover{background:transparent;color:#f87171;border-color:#f87171;transform:translateY(-2px)}
+  .btn-fb{background:#1877f2;border-color:#1877f2;color:#fff}
+  .btn-fb:hover{background:transparent;color:#6aa5f8;border-color:#6aa5f8;transform:translateY(-2px)}
+  .foot-social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem}
+  .foot-social a{padding:.5rem 1.3rem;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:600;font-size:.92rem;transition:all .3s}
+  .foot-social a:hover{background:var(--gold);color:#111;transform:translateY(-2px)}
+
   .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
   .lightbox.open{display:flex}
   .lightbox img{max-height:86vh;max-width:96vw;border:2px solid var(--gold);border-radius:8px}
@@ -230,7 +291,7 @@
   }
 
   /* Responsive */
-  @media (max-width:1100px){
+  @media (max-width:1280px){
     .menu-toggle{display:block}
     .nav-links{
       position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;
@@ -245,12 +306,16 @@
   @media (max-width:980px){
     .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
     .quotes{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:640px){
     section{padding:72px 0}
     .brand small{display:none}
     .story p{text-align:left}
     .gallery{grid-template-columns:1fr}
+    .video-spot{grid-template-columns:1fr}
+    .video-info{padding:28px 22px}
+    .video-info .btn,.social-btns .btn{width:100%;align-self:stretch}
     .academy-top{flex-direction:column;text-align:center}
     .academy-info{grid-template-columns:1fr}
     .academy-box{padding:28px 20px}
@@ -265,20 +330,16 @@
 <!-- ================= NAVBAR ================= -->
 <header>
   <div class="container nav">
-    <a href="#home" class="brand" aria-label="අංගම්පොර">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" stroke="#d4af37" stroke-width="2"/>
-        <path d="M14 34 L34 14 M34 34 L14 14" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="24" cy="24" r="5" fill="#991b1b" stroke="#d4af37" stroke-width="1.5"/>
-      </svg>
-      <span><b>අංගම්පොර</b><small class="en">Angampora · Heritage of Lanka</small></span>
+    <a href="#home" class="brand" aria-label="මෞලි තේජා හෙළ සටන් කලායතනය">
+      <img class="logo" src="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg" alt="මෞලි තේජා හෙළ සටන් කලායතනයේ ලාංඡනය" onerror="this.style.visibility='hidden'">
+      <span><b>මෞලි තේජා හෙළ සටන් කලායතනය</b><small class="en">Maulitheja Hela Satan Kalayathanaya</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">මුල් පිටුව</a></li>
       <li><a href="#history">ඉතිහාසය</a></li>
       <li><a href="#disciplines">සටන් අංශ</a></li>
       <li><a href="#perspectives">අදහස්</a></li>
-      <li><a href="#gallery">ඡායාරූප</a></li>
+      <li><a href="#gallery">ඡායාරූප හා වීඩියෝ</a></li>
       <li><a href="#academy">කලායතනය</a></li>
     </ul>
     <button class="menu-toggle" id="menuBtn" aria-label="මෙනුව විවෘත කරන්න" aria-expanded="false"><span></span></button>
@@ -436,7 +497,7 @@
   <div class="container">
     <div class="section-head reveal">
       <h2>ඡායාරූප එකතුව</h2>
-      <span class="en">Historical &amp; Action Gallery</span>
+      <span class="en">Historical &amp; Action Photo Gallery</span>
       <div class="ornament"><span></span></div>
     </div>
     <div class="gallery reveal">
@@ -448,14 +509,56 @@
         <img loading="lazy" src="FB_IMG_1797169645794.jpg" alt="සමූහ සටනක අවසානය">
         <figcaption>සමූහ සටනක අවසානය<small>Conclusion of a Group Combat</small></figcaption>
       </figure>
-      <figure class="g-item" data-file="photo3.jpg">
-        <img loading="lazy" src="photo3.jpg" alt="ඓතිහාසික ඡායාරූපය 3">
-        <figcaption>[ඓතිහාසික ඡායාරූපයක් · photo3.jpg]<small>Add your caption</small></figcaption>
+      <figure class="g-item" data-file="20261017_114107~2.jpg">
+        <img loading="lazy" src="20261017_114107~2.jpg" alt="පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්">
+        <figcaption>පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්<small>Traditional Angampora Combat Moment</small></figcaption>
       </figure>
-      <figure class="g-item" data-file="photo4.jpg">
-        <img loading="lazy" src="photo4.jpg" alt="ඓතිහාසික ඡායාරූපය 4">
-        <figcaption>[ඓතිහාසික ඡායාරූපයක් · photo4.jpg]<small>Add your caption</small></figcaption>
-      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section id="videos" style="background:var(--stone)">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>සජීවී සටන් වීඩියෝ</h2>
+      <span class="en">Video Demonstrations</span>
+      <div class="ornament"><span></span></div>
+    </div>
+
+    <!-- YouTube embed -->
+    <div class="video-spot yt reveal">
+      <div class="yt-frame">
+        <iframe src="https://www.youtube.com/embed/75juvAtVbXs" title="කඩු හරඹ (Kadu Haraba - Traditional Swordsmanship)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <span class="badge-top">YouTube</span>
+        <h3>කඩු හරඹ <span class="en" style="font-size:.8rem;display:block;color:var(--gold-soft)">Kadu Haraba - Traditional Swordsmanship</span></h3>
+        <p>පාරම්පරික හෙළ කඩු හරඹ ශිල්පයේ සුවිශේෂී සටන් ක්‍රමවේද විදහා දැක්වෙන වීඩියෝවක්.</p>
+      </div>
+    </div>
+
+    <!-- Featured Facebook video card -->
+    <div class="video-spot reveal">
+      <a class="video-visual" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener" aria-label="Facebook ඔස්සේ වීඩියෝව නරඹන්න">
+        <div class="play-big">▶</div>
+      </a>
+      <div class="video-info">
+        <span class="badge-top">විශේෂ වීඩියෝව</span>
+        <h3>ගුරුතුමා තිදෙනෙකු සමඟ දමන සටන් ගැටයක්</h3>
+        <p>පාරම්පරික අංගම්පොර සටන් ශිල්පයේ සුවිශේෂී ගැට හා ආත්මාරක්ෂක ක්‍රමවේද විදහා දැක්වෙන සජීවී අවස්ථාවක්.</p>
+        <a class="btn btn-gold" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener">▶ Facebook ඔස්සේ වීඩියෝව නරඹන්න</a>
+      </div>
+    </div>
+
+    <!-- Social media banner -->
+    <div class="social-banner reveal">
+      <h3>අපගේ YouTube සහ Facebook පිටු</h3>
+      <span class="en">Follow Our Official Channels</span>
+      <div class="social-btns">
+        <a class="btn btn-yt" href="https://www.youtube.com/@MauliThejaAngam" target="_blank" rel="noopener">▶ YouTube නාලිකාව (@MauliThejaAngam)</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1FcSvM1VVf/" target="_blank" rel="noopener">Facebook පිටුව සමඟ එක්වන්න</a>
+      </div>
     </div>
   </div>
 </section>
@@ -498,6 +601,10 @@
 <footer>
   <div class="container">
     <p class="msg">අපේ සටන් උරුමය රකිමු. එය නොනැසී ඉදිරි පරපුරට දායාද කරමු.</p>
+    <div class="foot-social">
+      <a href="https://www.youtube.com/@MauliThejaAngam" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/share/1FcSvM1VVf/" target="_blank" rel="noopener">Facebook</a>
+    </div>
     <div class="name">මෞලි තේජා හෙළ සටන් කලායතනය</div>
     <span class="en">Maulitheja Hela Satan Kalayathanaya</span>
     <p class="copy">© <span id="year">2026</span> මෞලි තේජා හෙළ සටන් කලායතනය. සියලුම හිමිකම් ඇවිරිණි.</p>
