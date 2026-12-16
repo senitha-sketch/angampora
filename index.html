@@ -90,7 +90,28 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:100%;gap:1rem}
   .brand{display:flex;align-items:center;gap:.7rem;min-width:0}
   .logo{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--stone-2)}
+  .brand span{min-width:0}
   .brand b{display:block;color:var(--gold);font-weight:800;font-size:1.02rem;line-height:1.35}
+  .container.nav{width:min(1360px,96%)}
+  .nav-actions{display:flex;align-items:center;gap:.5rem;flex:none}
+  .lang-toggle{
+    display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--gold);border-radius:999px;
+    background:rgba(212,175,55,.06);cursor:pointer;font-family:'Noto Sans Sinhala',system-ui,sans-serif;
+    font-size:.84rem;font-weight:700;line-height:1;color:var(--muted);transition:box-shadow .3s;
+  }
+  .lang-toggle:hover{box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+  .lang-toggle span{padding:.45rem .8rem;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+  .lang-toggle i{font-style:normal;color:rgba(212,175,55,.45);font-weight:400}
+  .lang-toggle[data-lang="si"] [data-l="si"],.lang-toggle[data-lang="en"] [data-l="en"]{background:var(--gold-bright);color:#111}
+  .lang-toggle:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+
+  /* English mode */
+  body.lang-en{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Sinhala',sans-serif;line-height:1.8}
+  body.lang-en h1,body.lang-en h2,body.lang-en h3{font-family:'Cinzel',Georgia,serif;letter-spacing:.03em}
+  body.lang-en .hero h1{font-size:clamp(1.8rem,5vw,3.5rem);line-height:1.3}
+  body.lang-en .en,body.lang-en figcaption small{display:none}
+  body.lang-en .story p{text-align:left}
+  body.lang-en .nav-links a,body.lang-en .brand b{letter-spacing:.02em}
   .brand small{display:block;color:var(--muted);font-size:.58rem;line-height:1.2}
   .nav-links{display:flex;gap:1.6rem;list-style:none}
   .nav-links a{font-weight:600;font-size:.95rem;position:relative;padding:.3rem 0;transition:color .3s;white-space:nowrap}
@@ -184,8 +205,6 @@
   .quote.featured{grid-column:1/-1;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(153,27,27,.55),rgba(20,6,6,.95));box-shadow:0 0 50px rgba(153,27,27,.3);padding:44px 40px 34px}
   .quote.featured blockquote{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:600}
   .quote.featured .mark{font-size:6rem;color:rgba(212,175,55,.4)}
-  .quote.empty{border-style:dashed;border-color:rgba(212,175,55,.45)}
-  .quote.empty blockquote{color:var(--muted);font-style:italic}
 
   /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -261,6 +280,7 @@
     position:relative;box-shadow:0 0 0 5px rgba(212,175,55,.15);
   }
   .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mini-logo{display:inline-block;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);vertical-align:middle;margin-right:.4rem}
   .academy-top h3{font-size:1.35rem;font-weight:800;color:var(--gold);line-height:1.5}
   .academy-top .guru{color:var(--cream);font-weight:600}
   .academy-top .tag{color:var(--muted);font-size:.9rem}
@@ -291,7 +311,7 @@
   }
 
   /* Responsive */
-  @media (max-width:1280px){
+  @media (max-width:1360px){
     .menu-toggle{display:block}
     .nav-links{
       position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;
@@ -311,6 +331,11 @@
   @media (max-width:640px){
     section{padding:72px 0}
     .brand small{display:none}
+    .brand b{font-size:.84rem}
+    .logo{width:38px;height:38px}
+    .lang-toggle{font-size:.74rem}
+    .lang-toggle span{padding:.4rem .55rem}
+    .nav-actions{gap:.3rem}
     .story p{text-align:left}
     .gallery{grid-template-columns:1fr}
     .video-spot{grid-template-columns:1fr}
@@ -330,35 +355,38 @@
 <!-- ================= NAVBAR ================= -->
 <header>
   <div class="container nav">
-    <a href="#home" class="brand" aria-label="මෞලි තේජා හෙළ සටන් කලායතනය">
-      <img class="logo" src="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg" alt="මෞලි තේජා හෙළ සටන් කලායතනයේ ලාංඡනය" onerror="this.style.visibility='hidden'">
-      <span><b>මෞලි තේජා හෙළ සටන් කලායතනය</b><small class="en">Maulitheja Hela Satan Kalayathanaya</small></span>
+    <a href="#home" class="brand" aria-label="මෞලි තේජා හෙළ සටන් කලායතනය" data-en-aria-label="Maulitheja Hela Satan Kalayathanaya">
+      <img class="logo" src="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg" alt="මෞලි තේජා හෙළ සටන් කලායතනයේ ලාංඡනය" data-en-alt="Emblem of Maulitheja Hela Satan Kalayathanaya" onerror="this.style.visibility='hidden'">
+      <span><b data-en="Maulitheja Hela Satan Kalayathanaya">මෞලි තේජා හෙළ සටන් කලායතනය</b><small class="en">Maulitheja Hela Satan Kalayathanaya</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">මුල් පිටුව</a></li>
-      <li><a href="#history">ඉතිහාසය</a></li>
-      <li><a href="#disciplines">සටන් අංශ</a></li>
-      <li><a href="#perspectives">අදහස්</a></li>
-      <li><a href="#gallery">ඡායාරූප හා වීඩියෝ</a></li>
-      <li><a href="#academy">කලායතනය</a></li>
+      <li><a href="#home" data-en="Home">මුල් පිටුව</a></li>
+      <li><a href="#history" data-en="History">ඉතිහාසය</a></li>
+      <li><a href="#disciplines" data-en="Disciplines">සටන් අංශ</a></li>
+      <li><a href="#perspectives" data-en="Perspectives">අදහස්</a></li>
+      <li><a href="#gallery" data-en="Photos &amp; Videos">ඡායාරූප හා වීඩියෝ</a></li>
+      <li><a href="#academy" data-en="Academy">කලායතනය</a></li>
     </ul>
-    <button class="menu-toggle" id="menuBtn" aria-label="මෙනුව විවෘත කරන්න" aria-expanded="false"><span></span></button>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langBtn" type="button" data-lang="si" aria-label="Switch language · භාෂාව වෙනස් කරන්න" title="සිංහල | English"><span data-l="si">සිංහල</span><i aria-hidden="true">|</i><span data-l="en">English</span></button>
+      <button class="menu-toggle" id="menuBtn" aria-label="මෙනුව විවෘත කරන්න" data-en-aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
   </div>
 </header>
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="home">
   <div class="container">
-    <span class="eyebrow">වසර 3,000 කට අධික උරුමයක්</span>
-    <h1>හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර</h1>
+    <span class="eyebrow" data-en="Over 3,000 Years of Heritage">වසර 3,000 කට අධික උරුමයක්</span>
+    <h1 data-en="Angampora — The Proud Martial Heritage of Hela Lanka">හෙළයේ අභිමානවත් සටන් උරුමය — අංගම්පොර</h1>
     <div class="en-title en">Angampora: Sri Lanka's Ancient Warrior Heritage</div>
-    <p class="intro">වසර දහස් ගණනක් පැරණි මෙවන් සංස්කෘතික උරුමයක් සරළ ක්‍රියාකාරකමක් සේ ගිලිහී යන්නට ඉඩ නොදී ගැඹුරු ශිල්පීය ධර්මතාවයකට හිමිකම් කියන නිරෝගිමත් පරපුරක් නැවත බිහිකිරීම උදෙසා...</p>
+    <p class="intro" data-en="So that a cultural heritage thousands of years old does not slip away as a mere pastime, and so that a healthy new generation may be raised, one that can rightfully claim a deep and disciplined mastery of the craft...">වසර දහස් ගණනක් පැරණි මෙවන් සංස්කෘතික උරුමයක් සරළ ක්‍රියාකාරකමක් සේ ගිලිහී යන්නට ඉඩ නොදී ගැඹුරු ශිල්පීය ධර්මතාවයකට හිමිකම් කියන නිරෝගිමත් පරපුරක් නැවත බිහිකිරීම උදෙසා...</p>
     <div class="eras">
-      <span class="era">රාවණා යුගය</span>
-      <span class="era">දුටුගැමුණු රජු</span>
-      <span class="era">උඩරට ප්‍රතිරෝධය</span>
+      <span class="era" data-en="Age of Ravana">රාවණා යුගය</span>
+      <span class="era" data-en="King Dutugemunu">දුටුගැමුණු රජු</span>
+      <span class="era" data-en="The Kandyan Resistance">උඩරට ප්‍රතිරෝධය</span>
     </div>
-    <a href="#history" class="btn btn-gold">අපේ ඉතිහාසය කියවන්න</a>
+    <a href="#history" class="btn btn-gold" data-en="Read Our History">අපේ ඉතිහාසය කියවන්න</a>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </section>
@@ -367,36 +395,36 @@
 <section id="history">
   <div class="container">
     <div class="section-head reveal">
-      <h2>අපේ ඉතිහාසය</h2>
+      <h2 data-en="Our History">අපේ ඉතිහාසය</h2>
       <span class="en">History &amp; Heritage</span>
       <div class="ornament"><span></span></div>
     </div>
 
     <div class="story narrow reveal">
-      <p class="lead">අංගම්පොර යනු ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවයි. “අංග” යනු ශරීරයත්, “පොර” යනු සටනත් හැඟවෙන බැවින්, මෙය ශරීරය, ආයුධ සහ සිත එකට බැඳුණු සම්පූර්ණ සටන් ශාස්ත්‍රයක් ලෙස සැලකේ.</p>
-      <p class="note">ජනප්‍රවාද සහ සම්ප්‍රදායික මතයන්ට අනුව අංගම්පොරයේ මූලයන් වසර 3,000 කට අධික අතීතයකට, රාවණා රජු සමයට දිව යයි. මෙම ආරම්භය පිළිබඳ කරුණු බොහොමයක් ලිඛිත මූලාශ්‍රවලට වඩා පරම්පරාගත කථා සහ ගුරු පරපුරවලින් ලැබෙන දැනුමක් බව සලකන්න.</p>
+      <p class="lead" data-en="Angampora is the indigenous martial art of Sri Lanka. “Anga” refers to the body and “pora” to combat, so it is regarded as a complete martial discipline that binds body, weapons and mind together.">අංගම්පොර යනු ශ්‍රී ලංකාවේ ස්වදේශීය සටන් කලාවයි. “අංග” යනු ශරීරයත්, “පොර” යනු සටනත් හැඟවෙන බැවින්, මෙය ශරීරය, ආයුධ සහ සිත එකට බැඳුණු සම්පූර්ණ සටන් ශාස්ත්‍රයක් ලෙස සැලකේ.</p>
+      <p class="note" data-en="According to folklore and traditional belief, the roots of Angampora reach back more than 3,000 years, to the time of King Ravana. Please bear in mind that much about these origins comes from knowledge handed down through generations and lineages of masters rather than from written sources.">ජනප්‍රවාද සහ සම්ප්‍රදායික මතයන්ට අනුව අංගම්පොරයේ මූලයන් වසර 3,000 කට අධික අතීතයකට, රාවණා රජු සමයට දිව යයි. මෙම ආරම්භය පිළිබඳ කරුණු බොහොමයක් ලිඛිත මූලාශ්‍රවලට වඩා පරම්පරාගත කථා සහ ගුරු පරපුරවලින් ලැබෙන දැනුමක් බව සලකන්න.</p>
 
-      <h3>රණශූරයන්ගේ යුගය</h3>
-      <p>ශ්‍රී ලංකාවේ ඓතිහාසික වංශකථාවල සඳහන් වන පරිදි දුටුගැමුණු රජු සමයේ දසමහා යෝධයන් වැනි අසාමාන්‍ය රණශූරයෝ සිටියහ. සටන් බිමේ ශක්තිය, නිපුණතාවය සහ ශරීර පාලනය අගය කළ ඒ සමාජයේ, ශරීරය සහ සිත පුහුණු කරන සටන් ශිල්ප ගෞරවයට පාත්‍ර විය. රාජ්‍ය රැකවරණය යටතේ ඇති “අංගම් මඩු” නමින් හැඳින්වුණු පුහුණු භූමි ද මෙම සම්ප්‍රදායේ කොටසකි.</p>
+      <h3 data-en="The Age of Warriors">රණශූරයන්ගේ යුගය</h3>
+      <p data-en="According to Sri Lanka’s historical chronicles, extraordinary warriors such as the Ten Great Giants (Dasa Maha Yodhayo) lived in the time of King Dutugemunu. In a society that prized strength, skill and control of the body in battle, martial arts that trained both body and mind were held in honour. The training grounds known as “Angam Madu”, maintained under royal patronage, were also part of this tradition.">ශ්‍රී ලංකාවේ ඓතිහාසික වංශකථාවල සඳහන් වන පරිදි දුටුගැමුණු රජු සමයේ දසමහා යෝධයන් වැනි අසාමාන්‍ය රණශූරයෝ සිටියහ. සටන් බිමේ ශක්තිය, නිපුණතාවය සහ ශරීර පාලනය අගය කළ ඒ සමාජයේ, ශරීරය සහ සිත පුහුණු කරන සටන් ශිල්ප ගෞරවයට පාත්‍ර විය. රාජ්‍ය රැකවරණය යටතේ ඇති “අංගම් මඩු” නමින් හැඳින්වුණු පුහුණු භූමි ද මෙම සම්ප්‍රදායේ කොටසකි.</p>
 
-      <h3>උඩරට රාජධානිය සහ යටත්විජිත ප්‍රතිරෝධය</h3>
-      <p>උඩරට රාජධානි සමයේදී අංගම්පොර ශිල්ප ක්‍රම රටේ ආරක්ෂාව සඳහා වැදගත් වූ රණ ශිල්ප ලෙස පවත්වාගෙන ගියේය. පෘතුගීසි, ලන්දේසි සහ පසුව බ්‍රිතාන්‍ය යටත්විජිත බලවේගවලට එරෙහි ප්‍රතිරෝධයේදී රණශූරයෝ මෙම ශිල්ප ක්‍රම උපයෝගී කරගත්හ.</p>
+      <h3 data-en="The Kandyan Kingdom and Colonial Resistance">උඩරට රාජධානිය සහ යටත්විජිත ප්‍රතිරෝධය</h3>
+      <p data-en="In the Kandyan Kingdom period, Angampora techniques were maintained as martial skills important to the defence of the country. In resisting the Portuguese, the Dutch and later the British colonial powers, warriors made use of these techniques.">උඩරට රාජධානි සමයේදී අංගම්පොර ශිල්ප ක්‍රම රටේ ආරක්ෂාව සඳහා වැදගත් වූ රණ ශිල්ප ලෙස පවත්වාගෙන ගියේය. පෘතුගීසි, ලන්දේසි සහ පසුව බ්‍රිතාන්‍ය යටත්විජිත බලවේගවලට එරෙහි ප්‍රතිරෝධයේදී රණශූරයෝ මෙම ශිල්ප ක්‍රම උපයෝගී කරගත්හ.</p>
 
-      <h3>1818 — තහනම සහ රහසිගත සුරැකීම</h3>
-      <p>ඌව-වෙල්ලස්ස කැරැල්ල (1817–1818) අවසානයේ බ්‍රිතාන්‍ය පාලකයෝ අංගම්පොර සටන් කලාව තහනම් කළහ. එය ඔවුන්ට එරෙහි නැගිටීම්වලට ශක්තිය දුන් දෙයක් ලෙස ඔවුන් සැලකූ නිසා යැයි පිළිගැනේ. එහෙත් ගුරුවරුන් සහ පරම්පරාගත පවුල් එය විනාශ වීමට ඉඩ නොදී රහසිගතව, ගුරු සිසු පරම්පරාවෙන් පරම්පරාවට ආරක්ෂා කළහ. අදටත් අංගම්පොර අප අතර ජීවමානව පවතින්නේ ඒ නිහඬ කැපවීම නිසාය.</p>
+      <h3 data-en="1818 — The Ban and Secret Preservation">1818 — තහනම සහ රහසිගත සුරැකීම</h3>
+      <p data-en="After the Uva-Wellassa rebellion (1817–1818), the British rulers banned the martial art of Angampora. It is believed they did so because they saw it as a source of strength for uprisings against them. Yet masters and hereditary families did not let it be destroyed; they preserved it in secret, from teacher to student, generation after generation. That Angampora lives among us today is thanks to that silent devotion.">ඌව-වෙල්ලස්ස කැරැල්ල (1817–1818) අවසානයේ බ්‍රිතාන්‍ය පාලකයෝ අංගම්පොර සටන් කලාව තහනම් කළහ. එය ඔවුන්ට එරෙහි නැගිටීම්වලට ශක්තිය දුන් දෙයක් ලෙස ඔවුන් සැලකූ නිසා යැයි පිළිගැනේ. එහෙත් ගුරුවරුන් සහ පරම්පරාගත පවුල් එය විනාශ වීමට ඉඩ නොදී රහසිගතව, ගුරු සිසු පරම්පරාවෙන් පරම්පරාවට ආරක්ෂා කළහ. අදටත් අංගම්පොර අප අතර ජීවමානව පවතින්නේ ඒ නිහඬ කැපවීම නිසාය.</p>
     </div>
 
     <div class="timeline reveal">
-      <div class="tl-item"><div class="when">ජනප්‍රවාද යුගය</div><p>රාවණා රජු සමය සමඟ සම්බන්ධ කරන ලද පැරණි සටන් සම්ප්‍රදායේ මූලයන්.</p></div>
-      <div class="tl-item"><div class="when">දුටුගැමුණු යුගය</div><p>දසමහා යෝධයන් ඇතුළු රණශූරයන්ගේ කීර්තිමත් සමය.</p></div>
-      <div class="tl-item"><div class="when">උඩරට රාජධානිය</div><p>රාජ්‍ය රැකවරණය සහිත රණ ශිල්පයක් ලෙස පැවතීම සහ යටත්විජිත ප්‍රතිරෝධය.</p></div>
-      <div class="tl-item"><div class="when">1818</div><p>බ්‍රිතාන්‍ය තහනම; ගුරු පරපුරවල් රහසිගතව කලාව සුරැකීම.</p></div>
-      <div class="tl-item"><div class="when">වර්තමානය</div><p>පාරම්පරික ගුරුවරුන් සහ කලායතන හරහා නැවත පුබුදුවාලීම.</p></div>
+      <div class="tl-item"><div class="when" data-en="Age of Legend">ජනප්‍රවාද යුගය</div><p data-en="The roots of an ancient martial tradition linked with the time of King Ravana.">රාවණා රජු සමය සමඟ සම්බන්ධ කරන ලද පැරණි සටන් සම්ප්‍රදායේ මූලයන්.</p></div>
+      <div class="tl-item"><div class="when" data-en="Age of Dutugemunu">දුටුගැමුණු යුගය</div><p data-en="The celebrated era of warriors, including the Ten Great Giants.">දසමහා යෝධයන් ඇතුළු රණශූරයන්ගේ කීර්තිමත් සමය.</p></div>
+      <div class="tl-item"><div class="when" data-en="The Kandyan Kingdom">උඩරට රාජධානිය</div><p data-en="Survival as a martial art under royal patronage, and resistance to colonial rule.">රාජ්‍ය රැකවරණය සහිත රණ ශිල්පයක් ලෙස පැවතීම සහ යටත්විජිත ප්‍රතිරෝධය.</p></div>
+      <div class="tl-item"><div class="when">1818</div><p data-en="The British ban; lineages of masters preserve the art in secret.">බ්‍රිතාන්‍ය තහනම; ගුරු පරපුරවල් රහසිගතව කලාව සුරැකීම.</p></div>
+      <div class="tl-item"><div class="when" data-en="The Present Day">වර්තමානය</div><p data-en="Revival through traditional masters and academies.">පාරම්පරික ගුරුවරුන් සහ කලායතන හරහා නැවත පුබුදුවාලීම.</p></div>
     </div>
 
     <div class="sacred reveal">
-      <h3>ක්‍රීඩාවක් නොව, පූජනීය උරුමයක්</h3>
-      <p>අංගම්පොර යනු ජයග්‍රහණ සඳහා කරන තරඟයක් පමණක් නොවේ. ගුරු වන්දනාව, විනය, ආචාරධර්ම, භාවනාව සහ දේශීය වෙදකම ද එක් කරගත් සම්පූර්ණ ජීවන මාර්ගයකි. එය එක් පරපුරකින් අනෙක් පරපුරට භාර දිය යුතු පූජනීය සංස්කෘතික උරුමයකි.</p>
+      <h3 data-en="Not a Sport, but a Sacred Heritage">ක්‍රීඩාවක් නොව, පූජනීය උරුමයක්</h3>
+      <p data-en="Angampora is not merely a competition played for victory. It is a complete way of life that brings together reverence for the teacher, discipline, ethics, meditation and indigenous healing. It is a sacred cultural heritage that must be handed from one generation to the next.">අංගම්පොර යනු ජයග්‍රහණ සඳහා කරන තරඟයක් පමණක් නොවේ. ගුරු වන්දනාව, විනය, ආචාරධර්ම, භාවනාව සහ දේශීය වෙදකම ද එක් කරගත් සම්පූර්ණ ජීවන මාර්ගයකි. එය එක් පරපුරකින් අනෙක් පරපුරට භාර දිය යුතු පූජනීය සංස්කෘතික උරුමයකි.</p>
     </div>
   </div>
 </section>
@@ -405,7 +433,7 @@
 <section id="disciplines">
   <div class="container">
     <div class="section-head reveal">
-      <h2>සටන් ශිල්පීය අංශ</h2>
+      <h2 data-en="The Pillars of Angampora">සටන් ශිල්පීය අංශ</h2>
       <span class="en">Core Pillars of Angampora</span>
       <div class="ornament"><span></span></div>
     </div>
@@ -413,26 +441,26 @@
       <article class="card reveal d1">
         <div class="num">I</div>
         <div class="icon">🥋</div>
-        <h3>අංගම්</h3>
-        <div class="sub">(නිරායුධ සටන්, පාද චලන සහ ගැට)</div>
+        <h3 data-en="Angam">අංගම්</h3>
+        <div class="sub" data-en="(Unarmed combat, footwork and locks)">(නිරායුධ සටන්, පාද චලන සහ ගැට)</div>
         <span class="en">Unarmed Combat, Footwork &amp; Locks</span>
-        <p>ආයුධ නොමැතිව කරන සටන් ශිල්පය. පහරදීම්, වැළැක්වීම්, නිවැරදි පාද චලන සහ ශරීරය ග්‍රහණය කර පාලනය කරන “ගැට” මෙහි ප්‍රධාන අංගයන් වේ.</p>
+        <p data-en="The art of fighting without weapons. Strikes, blocks, correct footwork and the “gata” (locks) that grip and control the body are its main elements.">ආයුධ නොමැතිව කරන සටන් ශිල්පය. පහරදීම්, වැළැක්වීම්, නිවැරදි පාද චලන සහ ශරීරය ග්‍රහණය කර පාලනය කරන “ගැට” මෙහි ප්‍රධාන අංගයන් වේ.</p>
       </article>
       <article class="card reveal d2">
         <div class="num">II</div>
         <div class="icon">⚔️</div>
-        <h3>ඉලංගම්</h3>
-        <div class="sub">(කඩුව, පලිහ, එතුණු කඩුව, පොල්ල වැනි පාරම්පරික ආයුධ හරඹ)</div>
+        <h3 data-en="Ilangam">ඉලංගම්</h3>
+        <div class="sub" data-en="(Traditional weapon drills such as the sword, shield, flexible sword and staff)">(කඩුව, පලිහ, එතුණු කඩුව, පොල්ල වැනි පාරම්පරික ආයුධ හරඹ)</div>
         <span class="en">Traditional Weaponry</span>
-        <p>කඩුව, පලිහ, නම්‍යශීලී එතුණු කඩුව සහ පොල්ල වැනි පාරම්පරික ආයුධ විනයෙන්, පාලනයෙන් සහ ගුරු මග පෙන්වීමෙන් යුතුව භාවිතා කරන හරඹයයි.</p>
+        <p data-en="Drills with traditional weapons such as the sword, the shield, the flexible coiled sword (ethunu kaduwa) and the staff (polla), practised with discipline, control and the guidance of a master.">කඩුව, පලිහ, නම්‍යශීලී එතුණු කඩුව සහ පොල්ල වැනි පාරම්පරික ආයුධ විනයෙන්, පාලනයෙන් සහ ගුරු මග පෙන්වීමෙන් යුතුව භාවිතා කරන හරඹයයි.</p>
       </article>
       <article class="card reveal d3">
         <div class="num">III</div>
         <div class="icon">🧘</div>
-        <h3>මායා අංගම් සහ නිල ශාස්ත්‍රය</h3>
-        <div class="sub">(භාවනාව, චිත්ත ඒකාග්‍රතාවය, ශරීරයේ නිල ස්ථාන සහ දේශීය හෙළ වෙදකම)</div>
+        <h3 data-en="Maya Angam &amp; Nila Shastraya">මායා අංගම් සහ නිල ශාස්ත්‍රය</h3>
+        <div class="sub" data-en="(Meditation, mental concentration, the vital points of the body and indigenous Hela medicine)">(භාවනාව, චිත්ත ඒකාග්‍රතාවය, ශරීරයේ නිල ස්ථාන සහ දේශීය හෙළ වෙදකම)</div>
         <span class="en">Meditation, Pressure Points &amp; Healing</span>
-        <p>සිත එකඟ කරගන්නා භාවනාව, ශරීරයේ සංවේදී නිල ස්ථාන පිළිබඳ දැනුම සහ දේශීය හෙළ වෙදකම. මෙය අංගම්පොරයේ ගැඹුරුතම අධ්‍යාත්මික හා වෛද්‍ය පැත්ත වේ.</p>
+        <p data-en="Meditation that focuses the mind, knowledge of the body’s sensitive vital points (nila), and indigenous Hela healing. This is the deepest spiritual and medical side of Angampora.">සිත එකඟ කරගන්නා භාවනාව, ශරීරයේ සංවේදී නිල ස්ථාන පිළිබඳ දැනුම සහ දේශීය හෙළ වෙදකම. මෙය අංගම්පොරයේ ගැඹුරුතම අධ්‍යාත්මික හා වෛද්‍ය පැත්ත වේ.</p>
       </article>
     </div>
   </div>
@@ -442,51 +470,39 @@
 <section id="perspectives">
   <div class="container">
     <div class="section-head reveal">
-      <h2>අදහස් සහ සිතුවිලි</h2>
+      <h2 data-en="Perspectives &amp; Reflections">අදහස් සහ සිතුවිලි</h2>
       <span class="en">Perspectives &amp; Reflections</span>
-      <p>විනය, මානසික ශක්තිය, අවිහිංසාව සහ සංස්කෘතික වටිනාකම පිළිබඳ සිතුවිලි.</p>
+      <p data-en="Reflections on discipline, mental strength, non-violence and cultural value.">විනය, මානසික ශක්තිය, අවිහිංසාව සහ සංස්කෘතික වටිනාකම පිළිබඳ සිතුවිලි.</p>
       <div class="ornament"><span></span></div>
     </div>
     <div class="quotes">
 
-      <!-- ★ Guru's quote: replace the bracketed text with his own words -->
+      <!-- ★ Featured quote from the Guru -->
       <div class="quote featured reveal">
         <div class="mark" aria-hidden="true">“</div>
-        <blockquote>[ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමාගේ අදහස මෙහි ඇතුළත් කරන්න]</blockquote>
-        <div class="by">🥋 ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා<small>ප්‍රධාන ගුරුතුමා · Chief Instructor</small></div>
+        <blockquote data-en="Protecting the Angampora heritage our forefathers handed down to us is our duty. Let us all commit to practising it with discipline, reverence for the teacher and humility, and to passing it on, undiminished, to the generations to come.">අපේ මුතුන් මිත්තන් අපට දායාද කළ අංගම්පොර උරුමය රැකගැනීම අපගේ යුතුකමකි. විනයෙන්, ගුරු ගෞරවයෙන් සහ නිහතමානීව එය පුහුණු කර, ඉදිරි පරපුරට නොනැසී භාර දීමට අප සැවොම කැපවිය යුතුය.</blockquote>
+        <div class="by" data-en="🥋 Guru Indrajith Fernando (Shantha)<small>Chief Instructor</small>">🥋 ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා<small>ප්‍රධාන ගුරුතුමා · Chief Instructor</small></div>
       </div>
 
       <div class="quote reveal d1">
         <div class="mark" aria-hidden="true">“</div>
-        <blockquote>සටන් ශිල්පයේ පළමු පාඩම පහරදීම නොව, තමාව දමනය කරගැනීමයි.</blockquote>
-        <div class="by">විනය<small>සංස්කරණ සටහන · Editorial reflection</small></div>
+        <blockquote data-en="The first lesson of martial training is not striking, but mastering oneself.">සටන් ශිල්පයේ පළමු පාඩම පහරදීම නොව, තමාව දමනය කරගැනීමයි.</blockquote>
+        <div class="by" data-en="Discipline<small>Editorial reflection</small>">විනය<small>සංස්කරණ සටහන · Editorial reflection</small></div>
       </div>
       <div class="quote reveal d2">
         <div class="mark" aria-hidden="true">“</div>
-        <blockquote>සිත එකඟ කරගත් තැනැත්තා බිය, කෝපය සහ අනවශ්‍ය ආවේගවලින් නිදහස් වේ.</blockquote>
-        <div class="by">මානසික ශක්තිය<small>සංස්කරණ සටහන · Editorial reflection</small></div>
+        <blockquote data-en="One whose mind is focused becomes free of fear, anger and needless impulses.">සිත එකඟ කරගත් තැනැත්තා බිය, කෝපය සහ අනවශ්‍ය ආවේගවලින් නිදහස් වේ.</blockquote>
+        <div class="by" data-en="Mental Strength<small>Editorial reflection</small>">මානසික ශක්තිය<small>සංස්කරණ සටහන · Editorial reflection</small></div>
       </div>
       <div class="quote reveal d1">
         <div class="mark" aria-hidden="true">“</div>
-        <blockquote>සැබෑ රණශූරයා තම ශක්තිය යොදන්නේ ආරක්ෂා කිරීමටයි, පීඩා කිරීමට නොවේ.</blockquote>
-        <div class="by">අවිහිංසාව<small>සංස්කරණ සටහන · Editorial reflection</small></div>
+        <blockquote data-en="A true warrior uses his strength to protect, not to harm.">සැබෑ රණශූරයා තම ශක්තිය යොදන්නේ ආරක්ෂා කිරීමටයි, පීඩා කිරීමට නොවේ.</blockquote>
+        <div class="by" data-en="Non-violence<small>Editorial reflection</small>">අවිහිංසාව<small>සංස්කරණ සටහන · Editorial reflection</small></div>
       </div>
       <div class="quote reveal d2">
         <div class="mark" aria-hidden="true">“</div>
-        <blockquote>භාෂාවක් මෙන් සටන් කලාවක් ද පරම්පරාවෙන් පරම්පරාවට දායාද වන ජීවමාන උරුමයකි.</blockquote>
-        <div class="by">සංස්කෘතික වටිනාකම<small>සංස්කරණ සටහන් · Editorial reflection</small></div>
-      </div>
-
-      <!-- Space for historians / cultural scholars: replace text and name -->
-      <div class="quote empty reveal d1">
-        <div class="mark" aria-hidden="true">“</div>
-        <blockquote>[ඉතිහාසඥයෙකුගේ හෝ සංස්කෘතික විද්වතෙකුගේ අදහසක් මෙහි ඇතුළත් කරන්න]</blockquote>
-        <div class="by">[නම]<small>[තනතුර / ක්ෂේත්‍රය]</small></div>
-      </div>
-      <div class="quote empty reveal d2">
-        <div class="mark" aria-hidden="true">“</div>
-        <blockquote>[රණශූරයෙකුගේ හෝ ගුරුවරයෙකුගේ අදහසක් මෙහි ඇතුළත් කරන්න]</blockquote>
-        <div class="by">[නම]<small>[තනතුර / ක්ෂේත්‍රය]</small></div>
+        <blockquote data-en="Like a language, a martial art is a living heritage handed down from generation to generation.">භාෂාවක් මෙන් සටන් කලාවක් ද පරම්පරාවෙන් පරම්පරාවට දායාද වන ජීවමාන උරුමයකි.</blockquote>
+        <div class="by" data-en="Cultural Value<small>Editorial reflection</small>">සංස්කෘතික වටිනාකම<small>සංස්කරණ සටහන් · Editorial reflection</small></div>
       </div>
     </div>
   </div>
@@ -496,22 +512,22 @@
 <section id="gallery">
   <div class="container">
     <div class="section-head reveal">
-      <h2>ඡායාරූප එකතුව</h2>
+      <h2 data-en="Photo Gallery">ඡායාරූප එකතුව</h2>
       <span class="en">Historical &amp; Action Photo Gallery</span>
       <div class="ornament"><span></span></div>
     </div>
     <div class="gallery reveal">
       <figure class="g-item" data-file="image_cd3eac2e.jpg">
-        <img loading="lazy" src="image_cd3eac2e.jpg" alt="අංගම් සටන් ගැටයක්">
-        <figcaption>අංගම් සටන් ගැටයක්<small>Traditional Angampora Lock</small></figcaption>
+        <img loading="lazy" src="image_cd3eac2e.jpg" alt="අංගම් සටන් ගැටයක්" data-en-alt="A traditional Angampora lock">
+        <figcaption data-en="A Traditional Angampora Lock">අංගම් සටන් ගැටයක්<small>Traditional Angampora Lock</small></figcaption>
       </figure>
       <figure class="g-item" data-file="FB_IMG_1797169645794.jpg">
-        <img loading="lazy" src="FB_IMG_1797169645794.jpg" alt="සමූහ සටනක අවසානය">
-        <figcaption>සමූහ සටනක අවසානය<small>Conclusion of a Group Combat</small></figcaption>
+        <img loading="lazy" src="FB_IMG_1797169645794.jpg" alt="සමූහ සටනක අවසානය" data-en-alt="The conclusion of a group combat">
+        <figcaption data-en="The Conclusion of a Group Combat">සමූහ සටනක අවසානය<small>Conclusion of a Group Combat</small></figcaption>
       </figure>
       <figure class="g-item" data-file="20261017_114107~2.jpg">
-        <img loading="lazy" src="20261017_114107~2.jpg" alt="පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්">
-        <figcaption>පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්<small>Traditional Angampora Combat Moment</small></figcaption>
+        <img loading="lazy" src="20261017_114107~2.jpg" alt="පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්" data-en-alt="A moment of traditional Angampora combat">
+        <figcaption data-en="A Moment of Traditional Angampora Combat">පාරම්පරික අංගම්පොර සටන් ශිල්පීය අවස්ථාවක්<small>Traditional Angampora Combat Moment</small></figcaption>
       </figure>
     </div>
   </div>
@@ -521,7 +537,7 @@
 <section id="videos" style="background:var(--stone)">
   <div class="container">
     <div class="section-head reveal">
-      <h2>සජීවී සටන් වීඩියෝ</h2>
+      <h2 data-en="Live Combat Videos">සජීවී සටන් වීඩියෝ</h2>
       <span class="en">Video Demonstrations</span>
       <div class="ornament"><span></span></div>
     </div>
@@ -529,35 +545,35 @@
     <!-- YouTube embed -->
     <div class="video-spot yt reveal">
       <div class="yt-frame">
-        <iframe src="https://www.youtube.com/embed/75juvAtVbXs" title="කඩු හරඹ (Kadu Haraba - Traditional Swordsmanship)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/75juvAtVbXs" title="කඩු හරඹ (Kadu Haraba - Traditional Swordsmanship)" data-en-title="Kadu Haraba (Traditional Swordsmanship)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="video-info">
         <span class="badge-top">YouTube</span>
-        <h3>කඩු හරඹ <span class="en" style="font-size:.8rem;display:block;color:var(--gold-soft)">Kadu Haraba - Traditional Swordsmanship</span></h3>
-        <p>පාරම්පරික හෙළ කඩු හරඹ ශිල්පයේ සුවිශේෂී සටන් ක්‍රමවේද විදහා දැක්වෙන වීඩියෝවක්.</p>
+        <h3 data-en="Kadu Haraba — Traditional Swordsmanship">කඩු හරඹ <span class="en" style="font-size:.8rem;display:block;color:var(--gold-soft)">Kadu Haraba - Traditional Swordsmanship</span></h3>
+        <p data-en="A video showing the distinctive combat methods of traditional Hela swordsmanship.">පාරම්පරික හෙළ කඩු හරඹ ශිල්පයේ සුවිශේෂී සටන් ක්‍රමවේද විදහා දැක්වෙන වීඩියෝවක්.</p>
       </div>
     </div>
 
     <!-- Featured Facebook video card -->
     <div class="video-spot reveal">
-      <a class="video-visual" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener" aria-label="Facebook ඔස්සේ වීඩියෝව නරඹන්න">
+      <a class="video-visual" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener" aria-label="Facebook ඔස්සේ වීඩියෝව නරඹන්න" data-en-aria-label="Watch the video on Facebook">
         <div class="play-big">▶</div>
       </a>
       <div class="video-info">
-        <span class="badge-top">විශේෂ වීඩියෝව</span>
-        <h3>ගුරුතුමා තිදෙනෙකු සමඟ දමන සටන් ගැටයක්</h3>
-        <p>පාරම්පරික අංගම්පොර සටන් ශිල්පයේ සුවිශේෂී ගැට හා ආත්මාරක්ෂක ක්‍රමවේද විදහා දැක්වෙන සජීවී අවස්ථාවක්.</p>
-        <a class="btn btn-gold" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener">▶ Facebook ඔස්සේ වීඩියෝව නරඹන්න</a>
+        <span class="badge-top" data-en="Featured Video">විශේෂ වීඩියෝව</span>
+        <h3 data-en="A Combat Lock Performed with Three Gurus">ගුරුතුමා තිදෙනෙකු සමඟ දමන සටන් ගැටයක්</h3>
+        <p data-en="A live moment showing the distinctive locks and self-defence methods of traditional Angampora combat.">පාරම්පරික අංගම්පොර සටන් ශිල්පයේ සුවිශේෂී ගැට හා ආත්මාරක්ෂක ක්‍රමවේද විදහා දැක්වෙන සජීවී අවස්ථාවක්.</p>
+        <a class="btn btn-gold" href="https://www.facebook.com/share/v/1HEg51ujwS/" target="_blank" rel="noopener" data-en="▶ Watch the Video on Facebook">▶ Facebook ඔස්සේ වීඩියෝව නරඹන්න</a>
       </div>
     </div>
 
     <!-- Social media banner -->
     <div class="social-banner reveal">
-      <h3>අපගේ YouTube සහ Facebook පිටු</h3>
+      <h3 data-en="Our YouTube and Facebook Pages">අපගේ YouTube සහ Facebook පිටු</h3>
       <span class="en">Follow Our Official Channels</span>
       <div class="social-btns">
-        <a class="btn btn-yt" href="https://www.youtube.com/@MauliThejaAngam" target="_blank" rel="noopener">▶ YouTube නාලිකාව (@MauliThejaAngam)</a>
-        <a class="btn btn-fb" href="https://www.facebook.com/share/1FcSvM1VVf/" target="_blank" rel="noopener">Facebook පිටුව සමඟ එක්වන්න</a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@MauliThejaAngam" target="_blank" rel="noopener" data-en="▶ YouTube Channel (@MauliThejaAngam)">▶ YouTube නාලිකාව (@MauliThejaAngam)</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1FcSvM1VVf/" target="_blank" rel="noopener" data-en="Join Our Facebook Page">Facebook පිටුව සමඟ එක්වන්න</a>
       </div>
     </div>
   </div>
@@ -567,29 +583,29 @@
 <section id="academy">
   <div class="container">
     <div class="section-head reveal" style="margin-bottom:32px">
-      <h2 style="font-size:clamp(1.5rem,3vw,2rem)">පාරම්පරික උරුමය ඉදිරියට ගෙන යන කලායතනය</h2>
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem)" data-en="The Academy Carrying the Traditional Heritage Forward">පාරම්පරික උරුමය ඉදිරියට ගෙන යන කලායතනය</h2>
       <span class="en">The Academy · Learn Properly</span>
     </div>
     <div class="academy-box reveal">
       <div class="academy-top">
-        <div class="portrait">🥋<img src="image_e91d7300.jpg" alt="ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා" onerror="this.style.display='none'"></div>
+        <div class="portrait">🥋<img src="image_e91d7300.jpg" alt="ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා" data-en-alt="Guru Indrajith Fernando (Shantha)" onerror="this.style.display='none'"></div>
         <div>
-          <h3>මෞලි තේජා හෙළ සටන් කලායතනය</h3>
-          <div class="guru">🥋 ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා</div>
+          <h3><img class="mini-logo" src="WhatsApp%20Image%202026-11-25%20at%208.16.44%20PM.jpeg" alt="ලාංඡනය" data-en-alt="Emblem" onerror="this.style.display='none'"> <span data-en="Maulitheja Hela Satan Kalayathanaya">මෞලි තේජා හෙළ සටන් කලායතනය</span></h3>
+          <div class="guru" data-en="🥋 Guru Indrajith Fernando (Shantha)">🥋 ඉන්ද්‍රජිත් ප්‍රනාන්දු (ශාන්ත) ගුරුතුමා</div>
           <div class="tag en" style="font-size:.7rem">Maulitheja Hela Satan Kalayathanaya</div>
         </div>
       </div>
       <div class="academy-info">
         <div>
-          <h4>ස්ථානය සහ වේලාව</h4>
-          <p>📍 මකුළුදූව පුරාණ රජ මහා විහාරය (Piliyandala) — <a class="map" href="https://maps.app.goo.gl/qu4AhHs9vNw9JauMA" target="_blank" rel="noopener">Google Maps</a><br>
-             📅 සෑම ඉරිදා දිනකම පස්වරු 3.00 ට.</p>
+          <h4 data-en="Location &amp; Time">ස්ථානය සහ වේලාව</h4>
+          <p>📍 <span data-en="Makuluduwa Purana Raja Maha Viharaya (Piliyandala)">මකුළුදූව පුරාණ රජ මහා විහාරය (Piliyandala)</span> — <a class="map" href="https://maps.app.goo.gl/qu4AhHs9vNw9JauMA" target="_blank" rel="noopener">Google Maps</a><br>
+             📅 <span data-en="Every Sunday at 3.00 PM.">සෑම ඉරිදා දිනකම පස්වරු 3.00 ට.</span></p>
         </div>
         <div>
-          <h4>සම්බන්ධ වන්න</h4>
-          <div class="contact-row"><span>නලින් - 071 691 2779</span>
+          <h4 data-en="Contact">සම්බන්ධ වන්න</h4>
+          <div class="contact-row"><span data-en="Nalin - 071 691 2779">නලින් - 071 691 2779</span>
             <span class="acts"><a class="btn btn-outline btn-sm" href="tel:+94716912779">📞</a><a class="btn btn-wa btn-sm" href="https://wa.me/94716912779" target="_blank" rel="noopener">WhatsApp</a></span></div>
-          <div class="contact-row"><span>සේනිත - 070 565 0921</span>
+          <div class="contact-row"><span data-en="Senitha - 070 565 0921">සේනිත - 070 565 0921</span>
             <span class="acts"><a class="btn btn-outline btn-sm" href="tel:+94705650921">📞</a><a class="btn btn-wa btn-sm" href="https://wa.me/94705650921" target="_blank" rel="noopener">WhatsApp</a></span></div>
         </div>
       </div>
@@ -600,19 +616,19 @@
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="container">
-    <p class="msg">අපේ සටන් උරුමය රකිමු. එය නොනැසී ඉදිරි පරපුරට දායාද කරමු.</p>
+    <p class="msg" data-en="Let us protect our martial heritage and hand it down, undiminished, to the generations to come.">අපේ සටන් උරුමය රකිමු. එය නොනැසී ඉදිරි පරපුරට දායාද කරමු.</p>
     <div class="foot-social">
       <a href="https://www.youtube.com/@MauliThejaAngam" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.facebook.com/share/1FcSvM1VVf/" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="name">මෞලි තේජා හෙළ සටන් කලායතනය</div>
+    <div class="name" data-en="Maulitheja Hela Satan Kalayathanaya">මෞලි තේජා හෙළ සටන් කලායතනය</div>
     <span class="en">Maulitheja Hela Satan Kalayathanaya</span>
-    <p class="copy">© <span id="year">2026</span> මෞලි තේජා හෙළ සටන් කලායතනය. සියලුම හිමිකම් ඇවිරිණි.</p>
+    <p class="copy">© <span id="year">2026</span> <span data-en="Maulitheja Hela Satan Kalayathanaya. All rights reserved.">මෞලි තේජා හෙළ සටන් කලායතනය. සියලුම හිමිකම් ඇවිරිණි.</span></p>
   </div>
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-label="ඡායාරූපය"><img alt=""><p></p></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="ඡායාරූපය" data-en-aria-label="Photo"><img alt=""><p></p></div>
 
 <script>
 (function(){
@@ -637,12 +653,13 @@
   } else { reveals.forEach(function(el){ el.classList.add('visible'); }); }
 
   /* Active nav link */
-  var order = ['home','history','disciplines','perspectives','gallery','academy'];
+  var order = ['home','history','disciplines','perspectives','gallery','videos','academy'];
   var secs = order.map(function(id){ return document.getElementById(id); });
   var links = navLinks.querySelectorAll('a');
   function onScroll(){
     var y = window.scrollY + 130, cur = 'home';
     secs.forEach(function(s){ if (s && s.offsetTop <= y) cur = s.id; });
+    if (cur === 'videos') cur = 'gallery';
     links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -663,6 +680,34 @@
   });
   lb.addEventListener('click', function(){ lb.classList.remove('open'); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  /* ---------- Language toggle (Sinhala default) ---------- */
+  var langBtn = document.getElementById('langBtn');
+  var curLang = 'si';
+  var ATTRS = ['alt', 'aria-label', 'title'];
+  var DOC_TITLE = {
+    si: 'මෞලි තේජා හෙළ සටන් කලායතනය | අංගම්පොර සටන් කලාව',
+    en: 'Maulitheja Hela Satan Kalayathanaya | The Martial Art of Angampora'
+  };
+  function setLang(l){
+    curLang = l;
+    document.documentElement.lang = l;
+    document.body.classList.toggle('lang-en', l === 'en');
+    document.title = DOC_TITLE[l];
+    langBtn.setAttribute('data-lang', l);
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if (!el.hasAttribute('data-si')) el.setAttribute('data-si', el.innerHTML);
+      el.innerHTML = el.getAttribute(l === 'en' ? 'data-en' : 'data-si');
+    });
+    ATTRS.forEach(function(a){
+      document.querySelectorAll('[data-en-' + a + ']').forEach(function(el){
+        var k = 'data-si-' + a;
+        if (!el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute(l === 'en' ? 'data-en-' + a : k));
+      });
+    });
+  }
+  langBtn.addEventListener('click', function(){ setLang(curLang === 'si' ? 'en' : 'si'); });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
